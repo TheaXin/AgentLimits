@@ -78,10 +78,14 @@ struct MenuBarPercentLineView: View {
 
     var body: some View {
         HStack(spacing: 2) {
-            percentTextView(primaryWindow, windowKind: .primary)
-            if !isSingleMonthlyWindow {
+            if primaryWindow != nil || secondaryWindow == nil || isSingleMonthlyWindow {
+                percentTextView(primaryWindow, windowKind: .primary)
+            }
+            if !isSingleMonthlyWindow && primaryWindow != nil {
                 Text("/")
                     .foregroundStyle(.secondary)
+            }
+            if !isSingleMonthlyWindow && (secondaryWindow != nil || primaryWindow != nil) {
                 percentTextView(secondaryWindow, windowKind: .secondary)
             }
         }
