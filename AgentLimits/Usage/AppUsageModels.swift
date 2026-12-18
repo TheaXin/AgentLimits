@@ -61,7 +61,7 @@ enum ProviderOrderStore {
     }
 
     /// 共通表示順を保存し、組み込み順の旧キーも同期します。
-    static func saveServiceOrder(_ serviceKeys: [UsageServiceKey]) {
+    @MainActor static func saveServiceOrder(_ serviceKeys: [UsageServiceKey]) {
         UserDefaults.standard.set(
             serviceKeys.map(\.rawValue),
             forKey: UserDefaultsKeys.serviceDisplayOrder
@@ -71,14 +71,14 @@ enum ProviderOrderStore {
     }
 
     /// 新しいサービスを保存済み表示順の末尾へ追加します。
-    static func addService(_ serviceKey: UsageServiceKey) {
+    @MainActor static func addService(_ serviceKey: UsageServiceKey) {
         let order = loadServiceOrder()
         guard order.contains(serviceKey) else { return }
         saveServiceOrder(order)
     }
 
     /// 削除されたサービスを表示順から取り除きます。
-    static func removeService(_ serviceKey: UsageServiceKey) {
+    @MainActor static func removeService(_ serviceKey: UsageServiceKey) {
         saveServiceOrder(loadServiceOrder().filter { $0 != serviceKey })
     }
 }
