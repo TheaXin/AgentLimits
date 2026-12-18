@@ -1,0 +1,22 @@
+name: Build compact AgentLimits
+on:
+  push:
+    branches: [codex/compact-weekly]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build without signing
+        run: xcodebuild -project AgentLimits.xcodeproj -scheme AgentLimits -configuration Release -derivedDataPath "$RUNNER_TEMP/agentlimits-build" CODE_SIGNING_ALLOWED=NO build
+      - name: Package app
+        run: ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/agentlimits-build/Build/Products/Release/AgentLimits.app" "$RUNNER_TEMP/AgentLimits-unsigned.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AgentLimits-unsigned
+          path: ${{ runner.temp }}/AgentLimits-unsigned.zip
+          retention-days: 7
