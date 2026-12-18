@@ -10,7 +10,7 @@ import SwiftUI
 
 /// App Group configuration for shared data access between App and Widget
 enum AppGroupConfig {
-    static let groupId = "group.com.dmng.agentlimit"
+    static let groupId = "group.local.codex.agentlimitscompact"
     static let appLanguageKey = "app_language"
     static let snapshotDirectory = "Library/Application Support/AgentLimit"
     static let usageRefreshIntervalMinutesKey = "usage_refresh_interval_minutes"
@@ -755,7 +755,7 @@ enum UsageProvider: String, Codable, CaseIterable, Identifiable, SnapshotFileNam
     /// Deep link URL for widget tap action.
     /// Constructs a URL with the provider's rawValue as a query parameter.
     var widgetDeepLinkURL: URL {
-        guard let url = URL(string: "agentlimits://open-usage?provider=\(rawValue)") else {
+        guard let url = URL(string: "agentlimitscompact://open-usage?provider=\(rawValue)") else {
             preconditionFailure("Invalid deep link URL for provider: \(rawValue)")
         }
         return url

@@ -306,9 +306,9 @@ private struct CustomUsageWidgetEntryView: View {
 
     private var deepLinkURL: URL? {
         guard let providerID = entry.selectedProviderID else {
-            return URL(string: "agentlimits://open-settings?tab=customUsage")
+            return URL(string: "agentlimitscompact://open-settings?tab=customUsage")
         }
-        return URL(string: "agentlimits://open-custom-usage?provider=\(providerID)")
+        return URL(string: "agentlimitscompact://open-custom-usage?provider=\(providerID)")
     }
 }
 

@@ -6,10 +6,10 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.dmng.agentlimit.open-usage</string>
+			<string>local.codex.agentlimitscompact.open-usage</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>agentlimits</string>
+				<string>agentlimitscompact</string>
 			</array>
 		</dict>
 	</array>
@@ -20,12 +20,12 @@
 	<key>SUPublicEDKey</key>
 	<string>b9r2q3yPDKJLydZwCV2Qls9xunAINPzU1fYCFwfqga8=</string>
 	<key>SUEnableAutomaticChecks</key>
-	<true/>
+	<false/>
 	<key>SUScheduledCheckInterval</key>
 	<integer>86400</integer>
 	<key>SUAutomaticallyUpdate</key>
 	<false/>
 	<key>SUAllowsAutomaticUpdates</key>
-	<true/>
+	<false/>
 </dict>
 </plist>

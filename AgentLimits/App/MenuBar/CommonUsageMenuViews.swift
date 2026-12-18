@@ -247,7 +247,7 @@ struct CustomUsageDashboardMenuItemView: View {
     private func openDestination() {
         if let websiteURL {
             NSWorkspace.shared.open(websiteURL)
-        } else if let url = URL(string: "agentlimits://open-settings?tab=customUsage&provider=\(snapshot.serviceKey.customProviderID ?? "")") {
+        } else if let url = URL(string: "agentlimitscompact://open-settings?tab=customUsage&provider=\(snapshot.serviceKey.customProviderID ?? "")") {
             NSWorkspace.shared.open(url)
         }
     }
